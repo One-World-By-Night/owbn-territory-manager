@@ -2,8 +2,8 @@
 
 /**
  * Plugin Name: OWBN Territory Manager
- * Description: Manage chronicle and coordinator territory assignments with admin tools and bulk import.
- * Version: 1.9.0
+ * Description: Manage chronicle and coordinator territory assignments with admin tools and bulk import, and show them as a public directory with the [owbn_territories] shortcode.
+ * Version: 1.10.0
  * Author: greghacke
  * Author URI: https://www.owbn.net
  * Text Domain: owbn-territory-manager
@@ -16,7 +16,7 @@
 
 defined('ABSPATH') || exit;
 
-define('OWBN_TM_VERSION', '1.9.0');
+define('OWBN_TM_VERSION', '1.10.0');
 define('OWBN_TM_PLUGIN_FILE', __FILE__);
 define('OWBN_TM_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('OWBN_TM_PLUGIN_URL', plugin_dir_url(__FILE__));

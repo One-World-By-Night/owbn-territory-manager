@@ -4,7 +4,7 @@ Tags: owbn, territory, vampire, larp, chronicle, coordinator
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.10.0
 License: GPL-2.0-or-later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Manage chronicle and coordinator territory assignments with admin tools and bulk
 
 == Description ==
 
-Territory management for One World by Night. Each record tracks country, region, location, owner, and associated chronicle/coordinator slugs. Includes bulk CSV/JSON import and Select2-powered admin UI.
+Territory management for One World by Night. Each record tracks country, region, location, owner, and associated chronicle/coordinator slugs. Includes bulk CSV/JSON import, a Select2-powered admin UI and a public directory shortcode, [owbn_territories].
 
 == Installation ==
 
@@ -22,6 +22,10 @@ Territory management for One World by Night. Each record tracks country, region,
 4. Import data via OWBN Territory > Import or add entries manually
 
 == Changelog ==
+
+= 1.10.0 =
+* Public directory: the [owbn_territories] shortcode, with search, Country / Region / Claimed-by filters, sortable columns, paging, phone cards and a detail dialog
+* Two read-only public routes under owbn-tm/v1 feed it; neither exposes change history or editor names
 
 = 1.5.0 =
 * Removed dead webhooks/ directory (REST API removed in 1.3.0)

@@ -6,6 +6,7 @@ require_once __DIR__ . '/helper/init.php';
 require_once __DIR__ . '/admin/init.php';
 require_once __DIR__ . '/tools/init.php';
 require_once __DIR__ . '/utils/init.php';
+require_once __DIR__ . '/front/init.php';
 
 add_action('admin_enqueue_scripts', 'owbn_tm_enqueue_admin_assets');
 
