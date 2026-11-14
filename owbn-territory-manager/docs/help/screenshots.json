@@ -33,7 +33,7 @@
 				"crop": "#owbn_tm_territory_details"
 			},
 			{
-				"heading": "The screen",
+				"heading": "Hand a territory to another chronicle",
 				"path": "/wp-admin/post.php?post=87&action=edit",
 				"account": "archie",
 				"crop": "#owbn_tm_history",
@@ -78,7 +78,7 @@
 				}
 			},
 			{
-				"heading": "The screen",
+				"heading": "Check who holds a place",
 				"path": "/?page_id=93",
 				"account": "visitor",
 				"steps": [

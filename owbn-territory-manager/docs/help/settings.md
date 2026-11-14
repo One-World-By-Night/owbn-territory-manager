@@ -8,7 +8,7 @@ Site admins.
 
 ## How to get there
 
-wp-admin → **OWBN Territory** → **Settings** (the screen is titled **Territory Manager Settings**).
+wp-admin → **OWBN Territory** → **Settings**.
 
 ## The screen
 
