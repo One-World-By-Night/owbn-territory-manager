@@ -135,7 +135,7 @@ function owbn_tm_search_where($where, $query) {
     $where .= $wpdb->prepare(
         " AND ({$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.ID IN (
             SELECT post_id FROM {$wpdb->postmeta}
-            WHERE meta_key = '_owbn_tm_slug'
+            WHERE meta_key IN ('_owbn_tm_slug', '_owbn_tm_owner', '_owbn_tm_detail', '_owbn_tm_region', '_owbn_tm_location')
             AND meta_value LIKE %s
         ))",
         $like,
@@ -259,9 +259,12 @@ function owbn_tm_bulk_edit_save() {
 
     if ($replace) {
         foreach ($post_ids as $post_id) {
-            if (get_post_type($post_id) === 'owbn_territory') {
-                update_post_meta($post_id, '_owbn_tm_slug', $slugs);
+            if (get_post_type($post_id) !== 'owbn_territory' || !current_user_can('edit_post', $post_id)) {
+                continue;
             }
+            $before = owbn_tm_history_snapshot($post_id);
+            update_post_meta($post_id, '_owbn_tm_slug', $slugs);
+            owbn_tm_record_history($post_id, $before);
         }
     }
 

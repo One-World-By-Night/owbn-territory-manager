@@ -2,7 +2,7 @@
 
 Manages geographic territory assignments for OWBN chronicles and coordinators.
 
-Version: 1.10.0
+Version: 1.10.1
 Deployed to: chronicles.owbn.net
 
 ## What It Does

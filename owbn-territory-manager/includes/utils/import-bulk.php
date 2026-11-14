@@ -418,6 +418,8 @@ function owbn_tm_process_import(string $file_path, string $original_name, bool $
             $is_update = false;
         }
 
+        $history_before = $is_update ? owbn_tm_history_snapshot($post_id) : null;
+
         update_post_meta($post_id, '_owbn_tm_countries', $country_codes);
         update_post_meta($post_id, '_owbn_tm_region', sanitize_text_field($region));
         update_post_meta($post_id, '_owbn_tm_location', sanitize_text_field($location));
@@ -426,6 +428,10 @@ function owbn_tm_process_import(string $file_path, string $original_name, bool $
         update_post_meta($post_id, '_owbn_tm_slug', $slugs);
         update_post_meta($post_id, '_owbn_tm_update_date', sanitize_text_field($update_date));
         update_post_meta($post_id, '_owbn_tm_update_user', sanitize_text_field($update_user));
+
+        if (null !== $history_before) {
+            owbn_tm_record_history($post_id, $history_before);
+        }
 
         if ($is_update) {
             $results['updated']++;

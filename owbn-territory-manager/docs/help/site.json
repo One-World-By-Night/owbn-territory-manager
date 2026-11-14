@@ -1,0 +1,20 @@
+{
+	"id": "owbn-tm",
+	"site": "https://support.owbn.net",
+	"category": { "slug": "owbn-tm", "name": "OWBN Territory Manager" },
+	"slugPrefix": "owbn-tm-",
+	"guides": {
+		"overview": "what-is-the-territory-manager"
+	},
+	"redirects": {
+		"managing-territories": "owbn-tm-territory-edit",
+		"how-other-sites-access-territory-data": "owbn-tm-settings",
+		"troubleshooting-territory-manager": "owbn-tm-troubleshooting"
+	},
+	"screens": {
+		"edit:owbn_territory": "territories",
+		"post:owbn_territory": "territory-edit",
+		"page:owbn-territory-settings": "settings",
+		"page:owbn-territory-import": "import-export"
+	}
+}

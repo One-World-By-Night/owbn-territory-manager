@@ -1,0 +1,103 @@
+{
+	"site": "http://localhost:8923",
+	"viewport": {
+		"width": 1280,
+		"height": 900
+	},
+	"accounts": {
+		"archie": "Dana Whitfield, site admin",
+		"visitor": "nobody signed in"
+	},
+	"notes": "Captured from the help sandbox (~/owbn/_localwp-oat/help) after seed-cc-shots.php and seed-tm-shots.php: made-up territories. The plugin's screens are English-only, so the Portuguese pages reuse these images with Portuguese alt text.",
+	"pages": {
+		"territories": [
+			{
+				"heading": "The screen",
+				"path": "/wp-admin/edit.php?post_type=owbn_territory",
+				"account": "archie",
+				"alt": {
+					"en": "Territories: Add New Territory, the search box, and the territories with their Countries, Region, Location, Detail, Owner and Slugs.",
+					"pt_BR": "Territories: Add New Territory, a caixa de busca e os territórios com Countries, Region, Location, Detail, Owner e Slugs."
+				}
+			}
+		],
+		"territory-edit": [
+			{
+				"heading": "The screen",
+				"path": "/wp-admin/post.php?post=87&action=edit",
+				"account": "archie",
+				"alt": {
+					"en": "Territory Details: Countries, Region, Location, Detail, Owner and Linked Slugs for a territory shared by two chronicles.",
+					"pt_BR": "Territory Details: Countries, Region, Location, Detail, Owner e Linked Slugs de um território dividido por duas crônicas."
+				},
+				"crop": "#owbn_tm_territory_details"
+			},
+			{
+				"heading": "The screen",
+				"path": "/wp-admin/post.php?post=87&action=edit",
+				"account": "archie",
+				"crop": "#owbn_tm_history",
+				"alt": {
+					"en": "Change History: two changes to the linked slugs, each with its date and who made it.",
+					"pt_BR": "Change History: duas mudanças nos Linked Slugs, cada uma com a data e quem a fez."
+				}
+			}
+		],
+		"import-export": [
+			{
+				"heading": "The screen",
+				"path": "/wp-admin/admin.php?page=owbn-territory-import",
+				"account": "archie",
+				"height": 1300,
+				"alt": {
+					"en": "Import / Export Territories: the file, Slug behavior on update, Dry run, Import Territories, and Export Territories with Filter by Slug(s).",
+					"pt_BR": "Import / Export Territories: o arquivo, Slug behavior on update, Dry run, Import Territories e Export Territories com Filter by Slug(s)."
+				}
+			}
+		],
+		"settings": [
+			{
+				"heading": "The screen",
+				"path": "/wp-admin/admin.php?page=owbn-territory-settings",
+				"account": "archie",
+				"alt": {
+					"en": "Territory Manager Settings: Default Country, Unknown Country Code, and the Custom Country / Location Entries with + Add Entry.",
+					"pt_BR": "Territory Manager Settings: Default Country, Unknown Country Code e as Custom Country / Location Entries com + Add Entry."
+				}
+			}
+		],
+		"directory": [
+			{
+				"heading": "The screen",
+				"path": "/?page_id=93",
+				"account": "visitor",
+				"crop": ".owbn-tm-directory",
+				"alt": {
+					"en": "The territory directory: the search and the Country, Region and Claimed by filters, and the territories with who claims each, one unassigned.",
+					"pt_BR": "O diretório de territórios: a busca e os filtros Country, Region e Claimed by, e os territórios com quem reivindica cada um, um sem dono."
+				}
+			},
+			{
+				"heading": "The screen",
+				"path": "/?page_id=93",
+				"account": "visitor",
+				"steps": [
+					{
+						"click": ".owbn-tm-directory table a"
+					},
+					{
+						"focus": ".owbn-tm-modal__title"
+					},
+					{
+						"focus": ".owbn-tm-modal__close"
+					}
+				],
+				"crop": ".owbn-tm-modal__panel",
+				"alt": {
+					"en": "A territory's details: its country, region, location and detail, who claims it, when it was last updated, the approval details, and Copy link to this territory.",
+					"pt_BR": "Os detalhes de um território: país, região, local e detalhe, quem o reivindica, quando foi atualizado, os detalhes da aprovação e Copy link to this territory."
+				}
+			}
+		]
+	}
+}

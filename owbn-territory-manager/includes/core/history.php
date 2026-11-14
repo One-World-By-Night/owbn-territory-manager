@@ -12,6 +12,59 @@ define('OWBN_TM_HISTORY_MAX', 50);
 $_owbn_tm_before = [];
 
 /**
+ * The tracked territory fields as they are now.
+ *
+ * @param int $post_id Territory post ID.
+ * @return array<string,mixed>
+ */
+function owbn_tm_history_snapshot(int $post_id): array {
+    return [
+        'countries' => get_post_meta($post_id, '_owbn_tm_countries', true) ?: [],
+        'region'    => get_post_meta($post_id, '_owbn_tm_region',    true) ?: '',
+        'location'  => get_post_meta($post_id, '_owbn_tm_location',  true) ?: '',
+        'detail'    => get_post_meta($post_id, '_owbn_tm_detail',    true) ?: '',
+        'owner'     => get_post_meta($post_id, '_owbn_tm_owner',     true) ?: '',
+        'slugs'     => get_post_meta($post_id, '_owbn_tm_slug',      true) ?: [],
+    ];
+}
+
+/**
+ * Adds one Change History entry, by the current user, for every tracked field that differs from $before.
+ *
+ * @param int                  $post_id Territory post ID.
+ * @param array<string,mixed>  $before  Snapshot from owbn_tm_history_snapshot() taken before the change.
+ */
+function owbn_tm_record_history(int $post_id, array $before): void {
+    $after   = owbn_tm_history_snapshot($post_id);
+    $changes = [];
+    foreach ($before as $field => $old_val) {
+        $new_val = $after[$field] ?? null;
+        $a       = $old_val;
+        $b       = $new_val;
+        if (is_array($a)) sort($a);
+        if (is_array($b)) sort($b);
+        if ($a !== $b) {
+            $changes[$field] = ['from' => $old_val, 'to' => $new_val];
+        }
+    }
+    if (empty($changes)) return;
+
+    $user  = wp_get_current_user();
+    $entry = [
+        'timestamp' => current_time('mysql'),
+        'user_id'   => $user->ID,
+        'user_name' => $user->display_name ?: $user->user_login,
+        'changes'   => $changes,
+    ];
+
+    $history = get_post_meta($post_id, OWBN_TM_HISTORY_KEY, true);
+    if (!is_array($history)) $history = [];
+    array_unshift($history, $entry);
+    $history = array_slice($history, 0, OWBN_TM_HISTORY_MAX);
+    update_post_meta($post_id, OWBN_TM_HISTORY_KEY, $history);
+}
+
+/**
  * Capture field values before the save fires (priority 5, before metabox save at 10).
  */
 add_action('save_post_owbn_territory', function ($post_id) {
@@ -20,14 +73,7 @@ add_action('save_post_owbn_territory', function ($post_id) {
     if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
     if (!current_user_can('edit_post', $post_id)) return;
 
-    $_owbn_tm_before[$post_id] = [
-        'countries' => get_post_meta($post_id, '_owbn_tm_countries', true) ?: [],
-        'region'    => get_post_meta($post_id, '_owbn_tm_region',    true) ?: '',
-        'location'  => get_post_meta($post_id, '_owbn_tm_location',  true) ?: '',
-        'detail'    => get_post_meta($post_id, '_owbn_tm_detail',    true) ?: '',
-        'owner'     => get_post_meta($post_id, '_owbn_tm_owner',     true) ?: '',
-        'slugs'     => get_post_meta($post_id, '_owbn_tm_slug',      true) ?: [],
-    ];
+    $_owbn_tm_before[$post_id] = owbn_tm_history_snapshot($post_id);
 }, 5);
 
 /**
@@ -43,43 +89,7 @@ add_action('save_post_owbn_territory', function ($post_id) {
     $before = $_owbn_tm_before[$post_id];
     unset($_owbn_tm_before[$post_id]);
 
-    $after = [
-        'countries' => get_post_meta($post_id, '_owbn_tm_countries', true) ?: [],
-        'region'    => get_post_meta($post_id, '_owbn_tm_region',    true) ?: '',
-        'location'  => get_post_meta($post_id, '_owbn_tm_location',  true) ?: '',
-        'detail'    => get_post_meta($post_id, '_owbn_tm_detail',    true) ?: '',
-        'owner'     => get_post_meta($post_id, '_owbn_tm_owner',     true) ?: '',
-        'slugs'     => get_post_meta($post_id, '_owbn_tm_slug',      true) ?: [],
-    ];
-
-    $changes = [];
-    foreach ($before as $field => $old_val) {
-        $new_val = $after[$field];
-        // Normalize arrays for comparison
-        if (is_array($old_val)) sort($old_val);
-        if (is_array($new_val)) sort($new_val);
-        if ($old_val !== $new_val) {
-            $changes[$field] = ['from' => $before[$field], 'to' => $after[$field]];
-        }
-    }
-
-    if (empty($changes)) return;
-
-    $user     = wp_get_current_user();
-    $entry    = [
-        'timestamp' => current_time('mysql'),
-        'user_id'   => $user->ID,
-        'user_name' => $user->display_name ?: $user->user_login,
-        'changes'   => $changes,
-    ];
-
-    $history = get_post_meta($post_id, OWBN_TM_HISTORY_KEY, true);
-    if (!is_array($history)) $history = [];
-
-    array_unshift($history, $entry);
-    $history = array_slice($history, 0, OWBN_TM_HISTORY_MAX);
-
-    update_post_meta($post_id, OWBN_TM_HISTORY_KEY, $history);
+    owbn_tm_record_history($post_id, $before);
 }, 15);
 
 /**
