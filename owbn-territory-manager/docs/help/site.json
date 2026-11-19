@@ -15,6 +15,7 @@
 		"edit:owbn_territory": "territories",
 		"post:owbn_territory": "territory-edit",
 		"page:owbn-territory-settings": "settings",
-		"page:owbn-territory-import": "import-export"
+		"page:owbn-territory-import": "import-export",
+		"page:owbn-tm-changes": "territory-changes"
 	}
 }

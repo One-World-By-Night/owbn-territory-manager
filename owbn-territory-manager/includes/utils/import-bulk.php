@@ -762,6 +762,16 @@ function owbn_tm_handle_export() {
         }
     }
 
+    owbn_tm_stream_export_csv($filter_slugs);
+}
+
+/**
+ * Sends the territories as a CSV download, all of them or only those linked to the given slugs, and ends the request.
+ * The caller checks who may export.
+ *
+ * @param string[] $filter_slugs Slugs to keep (a trailing /** matches a whole type); empty keeps every territory.
+ */
+function owbn_tm_stream_export_csv(array $filter_slugs = []): void {
     $args = [
         'post_type'      => 'owbn_territory',
         'post_status'    => 'publish',

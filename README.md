@@ -2,7 +2,7 @@
 
 Manages geographic territory assignments for OWBN chronicles and coordinators.
 
-**Version:** 1.10.0
+**Version:** 1.11.0
 **Deployed to:** chronicles.owbn.net
 
 ## What It Does
@@ -16,6 +16,7 @@ Key features:
 - **Change history** — tracks who changed what and when on each territory (up to 50 entries per record)
 - **Custom locations** — admin-configurable country/location entries (Virtual, Online, etc.) alongside the standard ISO list
 - **Dashboard widget** — quick links and last 5 updated territories
+- **Territory changes** — Membership Staff propose adds, edits, removals and imports; the Membership Coordinator approves or rejects them; approved changes show in Change History under the proposer, with who approved
 - **Public directory** — the `[owbn_territories]` shortcode lists every territory with its claimants, search, Country / Region / Claimed-by filters, sortable columns, paging and a detail dialog
 - **Data served via owbn-gateway** — territory data flows through the OWBN Client gateway to other sites
 

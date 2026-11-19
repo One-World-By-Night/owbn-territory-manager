@@ -16,12 +16,15 @@ Territory Manager keeps OWbN's register of territories on chronicles.owbn.net: w
 
 - **Members** look up territories in the directory.
 - **Site admins** keep the register: they add, change and import territories.
+- **The Membership Coordinator** approves changes proposed by the Membership Staff, see [Territory Changes](help/territory-changes.md).
+- **Membership Staff** propose territory changes, which wait for approval.
 
 ## Where to start
 
 - Looking up a territory: [The Territory Directory](help/directory.md).
 - Changing one: [Editing a Territory](help/territory-edit.md).
 - Many at once: [Import / Export](help/import-export.md).
+- Proposing or approving a change: [Territory Changes](help/territory-changes.md).
 - Something isn't working: [Territory Manager Troubleshooting](help/troubleshooting.md).
 
 ## Getting help on a screen

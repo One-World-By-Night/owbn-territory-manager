@@ -16,6 +16,10 @@ wp-admin → **OWBN Territory** → **Settings**.
 - **Import Defaults**
   - **Default Country** - dado a uma linha importada sem país.
   - **Unknown Country Code** - dado a um nome de país importado que não combina com nenhum país.
+- **Territory changes**
+  - **Proposer roles** - os papéis do AccessSchema, um por linha, que podem propor mudanças. Vazio significa Membership Staff.
+  - **Approver roles** - os papéis que podem aprová-las, além dos administradores do site. Vazio significa o Coordenador de Membership.
+  - **Email for waiting changes** - para onde vai o aviso quando uma mudança espera. Vazio usa o endereço do próprio escritório de Membership.
 - **Custom Country / Location Entries** - lugares que não são países, como Virtual ou Online, cada um com **Code** e **Name**. **+ Add Entry** acrescenta um; **Remove** tira um. Eles aparecem em toda lista de países.
 - **Save Changes**.
 

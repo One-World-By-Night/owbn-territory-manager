@@ -57,6 +57,8 @@ function owbn_tm_record_history(int $post_id, array $before): void {
         'changes'   => $changes,
     ];
 
+    $entry = apply_filters('owbn_tm_history_entry', $entry, $post_id);
+
     $history = get_post_meta($post_id, OWBN_TM_HISTORY_KEY, true);
     if (!is_array($history)) $history = [];
     array_unshift($history, $entry);
@@ -141,7 +143,8 @@ function owbn_tm_render_history_metabox($post) {
         $ts   = esc_html($entry['timestamp'] ?? '');
         $user = esc_html($entry['user_name'] ?? '—');
         echo '<div style="border-bottom:1px solid #ddd;padding:6px 0;">';
-        echo '<strong>' . $ts . '</strong> &mdash; ' . $user . '<br>';
+        $approved = !empty($entry['approved_by']) ? ' <span style="color:#555;">(' . esc_html(sprintf(__('approved by %s', 'owbn-territory-manager'), $entry['approved_by'])) . ')</span>' : '';
+        echo '<strong>' . $ts . '</strong> &mdash; ' . $user . $approved . '<br>';
         foreach ($entry['changes'] as $field => $diff) {
             $label = esc_html($field_labels[$field] ?? $field);
             $from  = owbn_tm_history_format_value($diff['from']);

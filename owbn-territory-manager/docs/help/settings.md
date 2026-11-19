@@ -16,6 +16,10 @@ wp-admin → **OWBN Territory** → **Settings**.
 - **Import Defaults**
   - **Default Country** - given to an imported row with no country.
   - **Unknown Country Code** - given to an imported country name that can't be matched to a country.
+- **Territory changes**
+  - **Proposer roles** - the AccessSchema roles, one per line, that may propose changes. Empty means Membership Staff.
+  - **Approver roles** - the roles that may approve them, besides site admins. Empty means the Membership Coordinator.
+  - **Email for waiting changes** - where a note goes when a change is waiting. Empty uses the Membership office's own address.
 - **Custom Country / Location Entries** - places that aren't countries, such as Virtual or Online, each with a **Code** and a **Name**. **+ Add Entry** adds one; **Remove** takes one off. They appear in every country list.
 - **Save Changes**.
 
