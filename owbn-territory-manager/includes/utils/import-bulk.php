@@ -507,6 +507,9 @@ function owbn_tm_parse_csv(string $file_path): array {
 }
 
 function owbn_tm_render_import_page() {
+    if (!current_user_can('owbn_tm_manage')) {
+        return;
+    }
     $results = null;
 
     if (isset($_POST['owbn_tm_import']) && check_admin_referer('owbn_tm_import_nonce')) {
@@ -749,7 +752,7 @@ function owbn_tm_handle_export() {
     if (!check_admin_referer('owbn_tm_export_nonce')) {
         return;
     }
-    if (!current_user_can('manage_options')) {
+    if (!current_user_can('owbn_tm_manage')) {
         return;
     }
 

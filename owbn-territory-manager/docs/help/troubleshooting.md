@@ -4,7 +4,7 @@ Fixes for what goes wrong most with territories: imports, countries, links and t
 
 ## Who can use this
 
-Site admins, except the directory entries, which are for anyone.
+Site admins and the Membership office, except the directory entries, which are for anyone.
 
 ## How to get there
 
@@ -39,7 +39,7 @@ Most fixes use the territory's own screen, [Editing a Territory](territory-edit.
 - **Bulk edit changed nothing.** Tick **Replace existing slugs (uncheck to skip)**.
 - **A change isn't on another OWbN site.** That site still has its old copy; its admin can click **Refresh All Cache** under **OWBN Core** → **Settings**.
 - **The directory says "The territories could not be loaded."** Reload the page. If it keeps failing, ask the Web team.
-- **No OWBN Territory menu.** It's for site admins.
+- **No OWBN Territory menu.** It's for site admins and the Membership office. Membership staff who don't see it: ask the Web team to check your role.
 
 ## Related
 

@@ -4,7 +4,7 @@ The register of territories, with each one's place, holder and linked chronicles
 
 ## Who can use this
 
-Site admins.
+Site admins, and the Membership Coordinator, sub-coordinators and staff.
 
 ## How to get there
 

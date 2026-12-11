@@ -4,7 +4,7 @@ Bring territories in from a file, or take them out as a spreadsheet.
 
 ## Who can use this
 
-Site admins.
+Site admins, and the Membership Coordinator, sub-coordinators and staff.
 
 ## How to get there
 

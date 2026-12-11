@@ -3,6 +3,11 @@ defined('ABSPATH') || exit;
 
 add_action('admin_init', 'owbn_tm_register_settings');
 
+/** The Settings form saves for anyone who may open the page. */
+add_filter('option_page_capability_owbn_tm_settings', function () {
+    return 'owbn_tm_manage';
+});
+
 function owbn_tm_register_settings() {
     register_setting('owbn_tm_settings', 'owbn_tm_import_default_country', [
         'type'              => 'string',
@@ -36,8 +41,17 @@ function owbn_tm_register_settings() {
     ]);
 }
 
-/** One role path or pattern per line, lower case. */
+/**
+ * One role path or pattern per line, lower case. A Settings form saved by someone without manage_options leaves the
+ * stored list as it is: the form does not show them the lists.
+ */
 function owbn_tm_sanitize_role_lines($input) {
+    $option = substr(current_filter(), strlen('sanitize_option_'));
+    if (in_array($option, ['owbn_tm_proposer_roles', 'owbn_tm_approver_roles'], true)
+        && ($_POST['option_page'] ?? '') === 'owbn_tm_settings'
+        && !current_user_can('manage_options')) {
+        return (string) get_option($option, '');
+    }
     $lines = array_filter(array_map(function ($line) {
         return strtolower(preg_replace('#[^a-z0-9_\-/*]#i', '', trim($line)));
     }, preg_split('/\r\n|\r|\n/', (string) $input)));
@@ -57,9 +71,10 @@ function owbn_tm_sanitize_custom_countries($input) {
 }
 
 function owbn_tm_render_settings_page() {
-    if (!current_user_can('manage_options')) {
+    if (!current_user_can('owbn_tm_manage')) {
         return;
     }
+    $site_admin = current_user_can('manage_options');
 
     $default_country  = get_option('owbn_tm_import_default_country', 'US');
     $unknown_country  = get_option('owbn_tm_import_unknown_country', 'ZZ');
@@ -80,7 +95,7 @@ function owbn_tm_render_settings_page() {
         <div class="notice notice-info inline">
             <p>
                 <?php esc_html_e('Territory data is served through the OWBN Client API Gateway.', 'owbn-territory-manager'); ?>
-                <?php if ($client_settings_url) : ?>
+                <?php if ($client_settings_url && $site_admin) : ?>
                     <a href="<?php echo esc_url($client_settings_url); ?>" class="button button-secondary" style="margin-left: 8px;">
                         <?php esc_html_e('Go to OWBN Client Settings', 'owbn-territory-manager'); ?>
                     </a>
@@ -187,8 +202,11 @@ function owbn_tm_render_settings_page() {
             </table>
 
             <h2><?php esc_html_e('Territory changes', 'owbn-territory-manager'); ?></h2>
-            <p><?php esc_html_e('People holding a proposer role can propose territory changes; people holding an approver role (and site administrators) approve them. Roles are AccessSchema paths, one per line; * matches anything. Empty keeps the default.', 'owbn-territory-manager'); ?></p>
+            <?php if ($site_admin) : ?>
+            <p><?php esc_html_e('People holding a proposer role can propose territory changes; people holding an approver role (and site administrators) approve them and edit territories directly. Roles are AccessSchema paths, one per line; * matches anything. Empty keeps the default.', 'owbn-territory-manager'); ?></p>
+            <?php endif; ?>
             <table class="form-table" role="presentation">
+                <?php if ($site_admin) : ?>
                 <tr>
                     <th scope="row"><label for="owbn_tm_proposer_roles"><?php esc_html_e('Proposer roles', 'owbn-territory-manager'); ?></label></th>
                     <td><textarea name="owbn_tm_proposer_roles" id="owbn_tm_proposer_roles" rows="3" class="regular-text" placeholder="<?php echo esc_attr(implode("\n", owbn_tm_default_role_patterns('propose'))); ?>"><?php echo esc_textarea(get_option('owbn_tm_proposer_roles', '')); ?></textarea></td>
@@ -197,6 +215,7 @@ function owbn_tm_render_settings_page() {
                     <th scope="row"><label for="owbn_tm_approver_roles"><?php esc_html_e('Approver roles', 'owbn-territory-manager'); ?></label></th>
                     <td><textarea name="owbn_tm_approver_roles" id="owbn_tm_approver_roles" rows="3" class="regular-text" placeholder="<?php echo esc_attr(implode("\n", owbn_tm_default_role_patterns('approve'))); ?>"><?php echo esc_textarea(get_option('owbn_tm_approver_roles', '')); ?></textarea></td>
                 </tr>
+                <?php endif; ?>
                 <tr>
                     <th scope="row"><label for="owbn_tm_notify_email"><?php esc_html_e('Email for waiting changes', 'owbn-territory-manager'); ?></label></th>
                     <td><input type="email" name="owbn_tm_notify_email" id="owbn_tm_notify_email" value="<?php echo esc_attr(get_option('owbn_tm_notify_email', '')); ?>" class="regular-text" />

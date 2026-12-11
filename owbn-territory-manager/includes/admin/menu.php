@@ -7,7 +7,7 @@ function owbn_tm_register_admin_menu() {
     add_menu_page(
         __('OWBN Territory', 'owbn-territory-manager'),
         __('OWBN Territory', 'owbn-territory-manager'),
-        'manage_options',
+        'owbn_tm_manage',
         'owbn-territory',
         null,
         'dashicons-location',
@@ -18,7 +18,7 @@ function owbn_tm_register_admin_menu() {
         'owbn-territory',
         __('Settings', 'owbn-territory-manager'),
         __('Settings', 'owbn-territory-manager'),
-        'manage_options',
+        'owbn_tm_manage',
         'owbn-territory-settings',
         'owbn_tm_render_settings_page'
     );
@@ -27,7 +27,7 @@ function owbn_tm_register_admin_menu() {
         'owbn-territory',
         __('Import / Export', 'owbn-territory-manager'),
         __('Import / Export', 'owbn-territory-manager'),
-        'manage_options',
+        'owbn_tm_manage',
         'owbn-territory-import',
         'owbn_tm_render_import_page'
     );

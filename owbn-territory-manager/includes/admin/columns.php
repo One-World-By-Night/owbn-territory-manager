@@ -245,7 +245,7 @@ function owbn_tm_bulk_edit_save() {
         wp_die();
     }
 
-    if (!current_user_can('edit_posts')) {
+    if (!current_user_can('edit_owbn_territories')) {
         wp_die();
     }
 

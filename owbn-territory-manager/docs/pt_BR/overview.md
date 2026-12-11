@@ -15,9 +15,8 @@ O Territory Manager mantém o registro de territórios da OWbN em chronicles.owb
 ## Quem faz o quê
 
 - **Os membros** consultam os territórios no diretório.
-- **Os administradores do site** mantêm o registro: acrescentam, mudam e importam territórios.
-- **O Coordenador de Membership** aprova as mudanças propostas pela equipe de Membership, veja [Territory Changes](help/territory-changes.md).
-- **A equipe de Membership (Staff)** propõe mudanças em territórios, que esperam por aprovação.
+- **Os administradores do site e o escritório de Membership** (o Coordenador, os subcoordenadores e a equipe) mantêm o registro: acrescentam, mudam e importam territórios, e aprovam as mudanças que outros propõem, veja [Territory Changes](help/territory-changes.md).
+- **Os proponentes**, quando as configurações nomeiam algum, propõem mudanças em territórios, que esperam por aprovação.
 
 ## Por onde começar
 

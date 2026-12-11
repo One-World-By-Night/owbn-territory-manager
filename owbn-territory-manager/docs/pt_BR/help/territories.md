@@ -4,7 +4,7 @@ O registro de territórios, com o lugar, o detentor e as crônicas ou escritóri
 
 ## Quem pode usar
 
-Administradores do site.
+Administradores do site, e o Coordenador de Membership, os subcoordenadores e a equipe de Membership.
 
 ## Como chegar
 

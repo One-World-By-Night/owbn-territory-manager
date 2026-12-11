@@ -4,7 +4,7 @@ Propose changes to territories without being able to make them yourself, and app
 
 ## Who can use this
 
-Proposers: people holding the Membership Staff role (or another role listed under Proposer roles in [Territory Manager Settings](settings.md)). Approvers: the Membership Coordinator and site admins. Site admins and approvers change territories directly in [Editing a Territory](territory-edit.md) and [Import / Export](import-export.md); they don't need to propose.
+Approvers: the Membership Coordinator, sub-coordinators and staff (or the roles listed under Approver roles in [Territory Manager Settings](settings.md)), and site admins. Proposers: people holding a role listed under Proposer roles who are not approvers. Site admins and approvers change territories directly in [Editing a Territory](territory-edit.md) and [Import / Export](import-export.md); they don't need to propose.
 
 ## How to get there
 

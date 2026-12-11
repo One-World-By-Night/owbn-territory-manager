@@ -17,10 +17,10 @@ function owbn_tm_register_dashboard_widget() {
 
 /**
  * Check if the current user should see the widget.
- * WP admin or exec/(head-coordinator|ahc1|ahc2|admin|membership|web|archivist).
+ * WP admin, a territory approver, or exec/(head-coordinator|ahc1|ahc2|admin|membership|web|archivist)/coordinator.
  */
 function owbn_tm_dashboard_widget_visible() {
-    if ( current_user_can( 'manage_options' ) ) {
+    if ( current_user_can( 'owbn_tm_manage' ) ) {
         return true;
     }
 

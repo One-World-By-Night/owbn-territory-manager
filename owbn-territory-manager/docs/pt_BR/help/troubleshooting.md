@@ -4,7 +4,7 @@ Soluções para o que mais dá errado com os territórios: importações, paíse
 
 ## Quem pode usar
 
-Administradores do site, menos as entradas do diretório, que são para qualquer pessoa.
+Administradores do site e o escritório de Membership, menos as entradas do diretório, que são para qualquer pessoa.
 
 ## Como chegar
 
@@ -39,7 +39,7 @@ A maioria das soluções usa a própria tela do território, [Editar um territó
 - **A edição em massa não mudou nada.** Marque **Replace existing slugs (uncheck to skip)**.
 - **Uma mudança não aparece em outro site da OWbN.** Aquele site ainda tem a cópia antiga; o administrador dele pode clicar em **Refresh All Cache** em **OWBN Core** → **Settings**.
 - **O diretório diz "The territories could not be loaded."** Recarregue a página. Se continuar falhando, fale com a equipe de Web.
-- **Sem o menu OWBN Territory.** Ele é para os administradores do site.
+- **Sem o menu OWBN Territory.** Ele é para os administradores do site e o escritório de Membership. Se você é da equipe de Membership e não o vê, peça à equipe Web para conferir o seu papel.
 
 ## Relacionados
 

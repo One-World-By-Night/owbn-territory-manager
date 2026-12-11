@@ -4,7 +4,7 @@ Tags: owbn, territory, vampire, larp, chronicle, coordinator
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.10.1
+Stable tag: 1.12.0
 License: GPL-2.0-or-later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,12 @@ Territory management for One World by Night. Each record tracks country, region,
 4. Import data via OWBN Territory > Import or add entries manually
 
 == Changelog ==
+
+= 1.12.0 =
+* Membership sub-coordinators and staff are approvers by default, alongside the Membership Coordinator
+* Approvers open the Territories list and editor, Settings, Import / Export and bulk edit without being site admins
+* Territories have their own capabilities; only site admins and approvers hold them
+* Only site admins see and change the proposer and approver role lists
 
 = 1.10.0 =
 * Public directory: the [owbn_territories] shortcode, with search, Country / Region / Claimed-by filters, sortable columns, paging, phone cards and a detail dialog

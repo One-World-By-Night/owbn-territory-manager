@@ -4,7 +4,7 @@ Proponha mudanças em territórios sem poder fazê-las você mesmo, e aprove ou 
 
 ## Quem pode usar
 
-Proponentes: quem tem o papel Membership Staff (ou outro papel listado em Proposer roles nas [Configurações do Territory Manager](settings.md)). Aprovadores: o Coordenador de Membership e os administradores do site. Administradores e aprovadores mudam os territórios direto em [Editar um território](territory-edit.md) e [Import / Export](import-export.md); não precisam propor.
+Aprovadores: o Coordenador de Membership, os subcoordenadores e a equipe de Membership (ou os papéis listados em Approver roles nas [Configurações do Territory Manager](settings.md)), e os administradores do site. Proponentes: quem tem um papel listado em Proposer roles e não é aprovador. Administradores e aprovadores mudam os territórios direto em [Editar um território](territory-edit.md) e [Import / Export](import-export.md); não precisam propor.
 
 ## Como chegar
 

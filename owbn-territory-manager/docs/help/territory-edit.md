@@ -4,7 +4,7 @@ One territory: the place, who holds it, the chronicles or offices it's linked to
 
 ## Who can use this
 
-Site admins.
+Site admins, and the Membership Coordinator, sub-coordinators and staff.
 
 ## How to get there
 

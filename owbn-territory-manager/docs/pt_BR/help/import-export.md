@@ -4,7 +4,7 @@ Trazer territórios de um arquivo, ou levá-los para fora como planilha.
 
 ## Quem pode usar
 
-Administradores do site.
+Administradores do site, e o Coordenador de Membership, os subcoordenadores e a equipe de Membership.
 
 ## Como chegar
 

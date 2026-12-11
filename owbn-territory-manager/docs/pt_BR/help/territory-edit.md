@@ -4,7 +4,7 @@ Um território: o lugar, quem o detém, as crônicas ou escritórios a que está
 
 ## Quem pode usar
 
-Administradores do site.
+Administradores do site, e o Coordenador de Membership, os subcoordenadores e a equipe de Membership.
 
 ## Como chegar
 

@@ -3,12 +3,13 @@ defined('ABSPATH') || exit;
 
 /**
  * Who may propose territory changes and who may approve them. Both are lists of AccessSchema role paths, one per line,
- * lower case, with * as a wildcard. Site administrators approve whatever the lists say.
+ * lower case, with * as a wildcard. Site administrators approve whatever the lists say. Approvers also hold the territory
+ * capabilities: the Territories list and editor, Settings and Import / Export.
  */
 
 function owbn_tm_default_role_patterns(string $kind): array {
     return $kind === 'approve'
-        ? ['exec/membership/coordinator']
+        ? ['exec/membership/coordinator', 'exec/membership/sub-coordinator', 'exec/membership/staff']
         : ['exec/membership/staff', 'exec/membership/sub-coordinator'];
 }
 
@@ -83,4 +84,30 @@ function owbn_tm_can_propose(?WP_User $user = null): bool {
 
 function owbn_tm_can_use_proposals(?WP_User $user = null): bool {
     return owbn_tm_can_approve($user) || owbn_tm_can_propose($user);
+}
+
+/** The primitive capabilities of the owbn_territory post type, plus owbn_tm_manage for the Territory Manager pages. */
+function owbn_tm_territory_caps(): array {
+    return [
+        'edit_owbn_territories', 'edit_others_owbn_territories', 'edit_private_owbn_territories',
+        'edit_published_owbn_territories', 'publish_owbn_territories', 'read_private_owbn_territories',
+        'delete_owbn_territories', 'delete_others_owbn_territories', 'delete_private_owbn_territories',
+        'delete_published_owbn_territories', 'owbn_tm_manage',
+    ];
+}
+
+add_filter('user_has_cap', 'owbn_tm_grant_territory_caps', 10, 4);
+
+/** Site administrators and approvers hold every territory capability; nobody else holds any. */
+function owbn_tm_grant_territory_caps($allcaps, $caps, $args, $user) {
+    if (!is_array($allcaps) || !array_intersect((array) $caps, owbn_tm_territory_caps())) {
+        return $allcaps;
+    }
+    if (!empty($allcaps['manage_options'])
+        || ($user instanceof WP_User && owbn_tm_user_matches($user, owbn_tm_role_patterns('approve')))) {
+        foreach (owbn_tm_territory_caps() as $cap) {
+            $allcaps[$cap] = true;
+        }
+    }
+    return $allcaps;
 }
